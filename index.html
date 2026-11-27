@@ -292,6 +292,8 @@ table.kv td:first-child{white-space:nowrap;color:var(--ink-2);width:1%}
   .brand h1{font-size:17px}
   .pane.active{display:flex}
   main.grid{display:block}
+  .chat-card{min-height:calc(100dvh - 190px)}
+  #chat-log{max-height:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -367,7 +369,7 @@ table.kv td:first-child{white-space:nowrap;color:var(--ink-2);width:1%}
           <div class="compose">
             <div class="mentionbar" id="mentionbar"></div>
             <div class="inrow">
-              <textarea id="chat-input" rows="1" placeholder="메시지를 남겨 보세요 (@이름으로 부르기)" aria-label="메시지 입력" enterkeyhint="send"></textarea>
+              <textarea id="chat-input" rows="1" placeholder="메시지를 남겨 주세요" aria-label="메시지 입력" enterkeyhint="send"></textarea>
               <button class="send" id="chat-send" aria-label="보내기" disabled>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6z"/></svg>
               </button>
