@@ -5,7 +5,8 @@
 
 - 주소: https://adriahyde24-beep.github.io/pickle-office/
 - 데이터베이스: Firebase Realtime Database (pickle-office-49ca9, Spark 무료 요금제, asia-southeast1)
-- 접속 규칙: `/office` 아래만 읽기·쓰기 허용 (`{"rules":{"office":{".read":true,".write":true}}}`)
+- 접속 규칙: `/office` 아래만 읽기·쓰기 허용, `ts` 정렬 인덱스 포함
+  (`{"rules":{"office":{".read":true,".write":true,"messages":{".indexOn":"ts"},"tasks":{".indexOn":"ts"}}}}`)
 
 ## 화면
 

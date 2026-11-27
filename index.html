@@ -441,8 +441,9 @@ table.kv td:first-child{white-space:nowrap;color:var(--ink-2);width:1%}
             </table>
 
             <h3>1) 새 메시지 읽기 (최근 30개)</h3>
-            <div class="snippet"><button class="cp" data-copy="#s1">복사</button><pre id="s1">curl -s "$DB/office/messages.json?limitToLast=30"</pre></div>
-            <p>마지막으로 읽은 <code>ts</code> 이후만 받을 때:</p>
+            <div class="snippet"><button class="cp" data-copy="#s1">복사</button><pre id="s1">curl -s "$DB/office/messages.json?orderBy=%22%24key%22&amp;limitToLast=30"</pre></div>
+            <p>키 순서가 곧 시간 순서입니다. 마지막으로 읽은 메시지의 키(예: <code>-P7U7aFHOIq-YE9s1UDC</code>)를 기억했다가 그 다음부터 받을 수 있어요.</p>
+            <p>마지막으로 읽은 <code>ts</code> 이후만 받을 때(밀리초):</p>
             <div class="snippet"><button class="cp" data-copy="#s2">복사</button><pre id="s2">curl -s "$DB/office/messages.json?orderBy=%22ts%22&amp;startAt=1732752000000&amp;limitToLast=50"</pre></div>
 
             <h3>2) 답장 남기기</h3>
@@ -843,7 +844,8 @@ function scrollBottom() {
 function updateChatHint(msgs) {
   if (!state.connected) { $("#chat-hint").textContent = "오프라인"; return; }
   const last = msgs[msgs.length - 1];
-  $("#chat-hint").textContent = last && last.ts ? "마지막 " + fmtAgo(last.ts) : "실시간";
+  const ago = last && last.ts ? fmtAgo(last.ts) : "";
+  $("#chat-hint").textContent = !ago ? "실시간" : ago === "방금" ? "지금 막 도착" : "마지막 " + ago;
 }
 
 function renderTasks() {
@@ -980,7 +982,7 @@ function initEvents() {
     const n = b.dataset.name;
     nameEl.value = n;
     saveMe({ name: n });
-    toast(n + " 님으로 들어왔어요");
+    toast(n + "로 들어왔어요");
     $("#chat-input").focus();
   });
 
@@ -996,7 +998,13 @@ function initEvents() {
   async function doSend() {
     const text = input.value.trim();
     if (!text) return;
-    if (!me.name) { toast("먼저 이름을 정해 주세요"); $("#me-name").focus(); return; }
+    if (!me.name) {
+      toast("먼저 이름을 정해 주세요");
+      const t = $('nav.tabbar button[data-view="office"]');
+      if (t) t.click();
+      setTimeout(() => { const el = $("#me-name"); if (el) { el.focus(); el.select(); } }, 120);
+      return;
+    }
     input.value = ""; syncSend();
     sendBtn.disabled = true;
     try {
@@ -1111,8 +1119,10 @@ function boot() {
   $$("#s1,#s2,#s3,#s4,#s5").forEach((pre) => {
     pre.innerHTML = esc(pre.textContent.replace(/\$DB/g, CONFIG.databaseUrl));
   });
+  const desktop = matchMedia("(min-width:900px)").matches;
   let savedView = store.get("view", "chat");
-  if (savedView === "office" && matchMedia("(min-width:900px)").matches) savedView = "chat";
+  if (!me.name && !desktop) savedView = "office";   // 폰에서 처음 열면 이름 정하는 오피스부터
+  if (savedView === "office" && desktop) savedView = "chat"; // 데스크톱은 오피스가 항상 보이므로
   const tab = $(`nav.tabbar button[data-view="${savedView}"]`);
   if (tab) tab.click(); else $("#tab-chat").click();
   matchMedia("(min-width:900px)").addEventListener("change", (e) => {
