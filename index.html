@@ -146,10 +146,10 @@ main.grid{display:block}
 .floor .deco{position:absolute;font-size:17px;opacity:.28;pointer-events:none;filter:grayscale(.3)}
 .floor .empty{font-size:11.5px;color:var(--ink-3);padding:22px 4px;align-self:center;width:100%;text-align:center}
 /* character */
-.ch{display:flex;flex-direction:column;align-items:center;gap:2px;width:60px;position:relative;cursor:pointer}
-.ch svg{width:44px;height:44px;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
-.ch .nm{font-size:10.5px;font-weight:600;color:var(--ink);max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ch .st{font-size:9.5px;color:var(--ink-3);max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch{display:flex;flex-direction:column;align-items:center;gap:2px;width:70px;position:relative;cursor:pointer}
+.ch svg{width:48px;height:48px;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.14))}
+.ch .nm{font-size:10.5px;font-weight:600;color:var(--ink);max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch .st{font-size:9.5px;color:var(--ink-3);max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ch.away svg{filter:grayscale(.85) opacity(.55)}
 .ch.away .nm{color:var(--ink-3)}
 .ch .bub{
@@ -198,7 +198,7 @@ main.grid{display:block}
 .compose .inrow{display:flex;gap:7px;align-items:flex-end}
 .compose textarea{
   flex:1;min-height:44px;max-height:132px;resize:none;border-radius:13px;border:1px solid var(--line);
-  background:var(--card-2);padding:11px 12px;font-size:15px;line-height:1.4;
+  background:var(--card-2);padding:11px 12px;font-size:16px;line-height:1.4;
 }
 .compose textarea:focus{outline:none;border-color:color-mix(in srgb,var(--brand-2) 70%,var(--line));background:var(--card)}
 .send{
@@ -915,7 +915,7 @@ function renderPresence() {
             aria-label="${esc(p.name)} — ${esc(p.status || (p.fresh ? "자리 있음" : "자리 비움"))}" title="${esc(p.name)}">
           <span class="bub">${esc(p.name)}${p.status ? " · " + esc(p.status) : ""}</span>
           ${pickleSVG(p.name, 48, { color: p.color || colorOf(p.name), away: !p.fresh })}
-          <span class="nm">${esc(p.name)}${p._id === me.id ? " (나)" : ""}</span>
+          <span class="nm">${esc(p.name)}</span>
           <span class="st">${esc(p.status || (p.fresh ? "자리 있음" : fmtAgo(p.ts || t)))}</span>
         </div>`).join("")
       : '<div class="empty">아직 아무도 없어요</div>';
