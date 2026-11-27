@@ -933,11 +933,17 @@ function renderWhoList() {
   $("#mentionbar").innerHTML = names.map((n) => `<button class="chip" data-mention="${esc(n)}"><span class="dotc" style="background:${esc(colorOf(n))}"></span>@${esc(n)}</button>`).join("");
 }
 
+function renderNameChips() {
+  const wrap = $("#name-chips");
+  if (wrap) wrap.style.display = me.name ? "none" : "flex";
+}
+
 /* ---------- me profile ---------- */
 function saveMe(patch) {
   Object.assign(me, patch);
   store.set("name", me.name); store.set("status", me.status); store.set("room", me.room);
   $("#me-avatar").innerHTML = pickleSVG(me.name || "?", 44, { color: colorOf(me.name || "?") });
+  renderNameChips();
   heart(true);
   renderPresence();
 }
@@ -969,10 +975,10 @@ function initEvents() {
   // me inputs
   const nameEl = $("#me-name"), statusEl = $("#me-status"), roomEl = $("#me-room");
   nameEl.value = me.name; statusEl.value = me.status; roomEl.value = me.room;
-  nameEl.addEventListener("input", () => { me.name = nameEl.value.trim(); store.set("name", me.name); $("#me-avatar").innerHTML = pickleSVG(me.name || "?", 44, { color: colorOf(me.name || "?") }); renderWhoList(); });
+  nameEl.addEventListener("input", () => { me.name = nameEl.value.trim(); store.set("name", me.name); $("#me-avatar").innerHTML = pickleSVG(me.name || "?", 44, { color: colorOf(me.name || "?") }); renderWhoList(); renderNameChips(); });
   nameEl.addEventListener("change", () => { if (!me.name) { toast("이름을 적어 주세요"); return; } saveMe({ name: me.name }); });
   statusEl.addEventListener("change", () => saveMe({ status: statusEl.value.trim() }));
-  roomEl.addEventListener("change", () => { saveMe({ room: roomEl.value }); toast(roomName(roomEl.value) + "으로 자리를 옮겼어요"); });
+  roomEl.addEventListener("change", () => { saveMe({ room: roomEl.value }); toast(roomName(roomEl.value) + "로 자리를 옮겼어요"); });
 
   // name chips (first run)
   $("#name-chips").innerHTML = CONFIG.seedNames.map((n) => `<button class="chip" data-name="${esc(n)}"><span class="dotc" style="background:${esc(colorOf(n))}"></span>${esc(n)}로 시작</button>`).join("");
@@ -1130,6 +1136,7 @@ function boot() {
     if (e.matches && officeOn) $("#tab-chat").click();
   });
   initEvents();
+  renderNameChips();
   renderAll();
   initRealtime();
   if (!me.name) setTimeout(() => { if (!me.name) toast("이름을 정하면 다른 피클도 알아볼 수 있어요"); }, 1200);
